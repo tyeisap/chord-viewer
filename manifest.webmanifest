@@ -1,0 +1,31 @@
+{
+  "name": "コード譜ビューア",
+  "short_name": "コード譜",
+  "description": "コード譜を歌詞の上にコードを重ねて表示。移調・カポ・自動スクロール・コード表つき。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "ja",
+  "background_color": "#f2f5f9",
+  "theme_color": "#0a64c8",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
