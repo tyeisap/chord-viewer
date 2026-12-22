@@ -169,6 +169,17 @@ li.item .song-item { flex: 1; min-width: 0; }
     <p class="lede">コード譜を貼り付けると、歌詞の上にコードを重ねて表示します。移調、カポ、自動スクロール、コード表つき。</p>
 
     <div class="card">
+      <h2>曲を探す</h2>
+      <label for="qSong">曲名・アーティスト</label>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="qSong" autocomplete="off" style="flex:1;min-width:0" placeholder="例: 曲名 アーティスト名">
+        <button class="btn primary" id="qGo">探す</button>
+      </div>
+      <p class="note">ChordTubeの曲ページを検索で開きます(別のタブで開きます)。曲ページでコード譜を長押しして選択し、メニューの「共有」から「コード譜」アプリを選ぶと、ここに取り込まれます。</p>
+      <p class="info" id="shareInfo" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
       <h2>曲を追加</h2>
       <label for="pasteBox">コード譜のテキストを貼り付け</label>
       <textarea id="pasteBox" placeholder="ブックマークレットでコピーした内容をここに貼り付け。[C]歌詞[G]歌詞 の形式も、コード行と歌詞行を交互に並べた形式も読み取れます。"></textarea>
@@ -916,6 +927,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
   /* ---------- events ---------- */
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   $('pasteBox').addEventListener('input', analyze);
+  function goSearch() {
+    var q = $('qSong').value.trim();
+    if (!q) { $('shareInfo').textContent = '曲名を入力してください。'; return; }
+    $('shareInfo').textContent = '';
+    window.open('https://www.google.com/search?q=' + encodeURIComponent('site:chordtube.net ' + q), '_blank', 'noopener');
+  }
+  $('qGo').addEventListener('click', goSearch);
+  $('qSong').addEventListener('keydown', function (e) { if (e.key === 'Enter') goSearch(); });
   $('addBtn').addEventListener('click', addFromBox);
   $('pasteClip').addEventListener('click', function () {
     var info = $('pasteInfo');
@@ -1039,7 +1058,28 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
       $('pasteBox').scrollIntoView({ block: 'center' });
     } catch (e) {}
   }
+  function importFromShare() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    if (!q.has('text') && !q.has('title') && !q.has('url')) return;
+    var text = (q.get('text') || '').trim(), title = (q.get('title') || '').trim(), url = (q.get('url') || '').trim();
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    if (cur) { pushed = false; closeSong(); }
+    var info = $('shareInfo');
+    if (!text || /^https?:\/\/\S+$/.test(text)) {
+      info.textContent = 'ページのURLだけが共有されました。ChordTubeでコード譜の部分を長押しして選択し、「共有」から送ってください。';
+      info.className = 'info warn';
+      $('shareInfo').scrollIntoView({ block: 'center' });
+      return;
+    }
+    $('pasteBox').value = text;
+    if (title && !$('fTitle').value) { $('fTitle').value = autoTitle = title.split(/\s[|｜\-–]\s/)[0]; }
+    analyze();
+    $('pasteInfo').textContent = '共有から取り込みました。' + $('pasteInfo').textContent;
+    $('pasteBox').scrollIntoView({ block: 'center' });
+  }
   importFromHash();
+  importFromShare();
   window.addEventListener('hashchange', importFromHash);
 
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
