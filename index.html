@@ -81,7 +81,6 @@ details > summary { cursor: pointer; font-family: var(--font-display); font-weig
 ol.steps { margin: 6px 0 12px; padding-left: 1.4em; }
 ol.steps li { margin: 4px 0; }
 .code { width: 100%; font-family: var(--font-chord); font-size: 11px; line-height: 1.4; height: 74px; word-break: break-all; }
-a.bm { display: inline-block; padding: 8px 14px; border: 1px dashed var(--chord); border-radius: 8px; color: var(--chord); font-weight: 700; text-decoration: none; }
 .note { font-size: 13px; color: var(--muted); }
 ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .song-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
@@ -169,20 +168,9 @@ li.item .song-item { flex: 1; min-width: 0; }
     <p class="lede">コード譜を貼り付けると、歌詞の上にコードを重ねて表示します。移調、カポ、自動スクロール、コード表つき。</p>
 
     <div class="card">
-      <h2>曲を探す</h2>
-      <label for="qSong">曲名・アーティスト</label>
-      <div class="row" style="flex-wrap:nowrap">
-        <input type="text" id="qSong" autocomplete="off" style="flex:1;min-width:0" placeholder="例: 曲名 アーティスト名">
-        <button class="btn primary" id="qGo">探す</button>
-      </div>
-      <p class="note">ChordTubeの曲ページを検索で開きます(別のタブで開きます)。曲ページでコード譜を長押しして選択し、メニューの「共有」から「コード譜」アプリを選ぶと、ここに取り込まれます。</p>
-      <p class="info" id="shareInfo" aria-live="polite"></p>
-    </div>
-
-    <div class="card">
       <h2>曲を追加</h2>
       <label for="pasteBox">コード譜のテキストを貼り付け</label>
-      <textarea id="pasteBox" placeholder="ブックマークレットでコピーした内容をここに貼り付け。[C]歌詞[G]歌詞 の形式も、コード行と歌詞行を交互に並べた形式も読み取れます。"></textarea>
+      <textarea id="pasteBox" placeholder="ChordTubeなどの曲ページ全体をコピーして、ここに貼り付けます。メニューや広告は自動で取り除きます。[C]歌詞[G]歌詞 の形式や、コード行と歌詞行を交互に並べた形式も読み取れます。"></textarea>
       <div class="fields">
         <div><label for="fTitle">曲名</label><input type="text" id="fTitle" autocomplete="off"></div>
         <div><label for="fArtist">アーティスト</label><input type="text" id="fArtist" autocomplete="off"></div>
@@ -195,25 +183,15 @@ li.item .song-item { flex: 1; min-width: 0; }
     </div>
 
     <details open>
-      <summary>ChordTubeから取り込む</summary>
+      <summary>ChordTubeから取り込む方法</summary>
       <div class="card">
         <ol class="steps">
-          <li>下のコードをコピーして、ブラウザに新しいブックマークを作り、URL欄に貼り付けます(名前は「コード取得」など)。パソコンでは、点線のボタンをブックマークバーへドラッグしても作れます。</li>
-          <li>ChordTubeで曲のページを開き、そのブックマークを実行します。コード譜が読み取られ、このアプリが開いて取り込み画面に入ります。</li>
-          <li>曲名などを確認して「ライブラリに追加」を押します。アプリが開かないときは、コピーされたテキストを上の欄に貼り付けてください。</li>
+          <li>ChordTubeで曲のページを開きます。</li>
+          <li>ページ全体を選択してコピーします。パソコンは Ctrl+A のあと Ctrl+C。スマホは、ページの文字を長押しして「すべて選択」を押し、「コピー」を押します。</li>
+          <li>この画面に戻って、上の欄に貼り付けます。曲名、アーティスト、キー、コード進行を自動で読み取ります。</li>
+          <li>内容を確認して「ライブラリに追加」を押します。</li>
         </ol>
-        <div class="row" style="margin-bottom:10px">
-          <a class="bm" id="bmLink" href="#">コード取得</a>
-          <button class="btn small" id="bmCopy">ブックマーク用コードをコピー</button>
-        </div>
-        <label for="bmCode">ブックマーク用コード(短い版)</label>
-        <textarea class="code" id="bmCode" readonly></textarea>
-        <p class="note">うまく動かないサイトでは、下の長い版を試してください。長すぎてブックマークに登録できないときは、コード譜をコピーして上の欄に貼り付ける方法も使えます。</p>
-        <details><summary style="font-size:13px">長い版のコード(上のコードが動かないとき)</summary>
-          <textarea class="code" id="bmLong" readonly></textarea>
-        </details>
-        <p class="note">このコードには、このアプリのURLが入っています。アプリの置き場所(URL)を変えたら、作り直してください。</p>
-        <p class="note">コードが正しく取れないときは、ページ上のコード譜の部分を範囲選択してからブックマークを実行すると、選んだ部分だけがコピーされます。ブックマークはあなたのブラウザで開いているページを読むだけで、ChordTubeのサーバーへ自動アクセスはしません。</p>
+        <p class="note">貼り付けたテキストは、あなたの端末の中だけで処理されます。ChordTubeのサーバーへ自動でアクセスすることはありません。コードや歌詞は、個人の練習用にとどめてください。</p>
       </div>
     </details>
 
@@ -314,7 +292,7 @@ function dispW(ch) {
   return 2;
 }
 
-var SECTION_WORDS = '(?:イントロ|intro|[A-DＡ-Ｄ]メロ|サビ|ラスサビ|[A-Dc]サビ|間奏|アウトロ|outro|ブリッジ|bridge|verse|chorus|pre-?chorus|interlude|hook|solo|ソロ|エンディング|ending|1番|2番|3番|1コーラス|2コーラス)';
+var SECTION_WORDS = '(?:イントロ|intro|[A-DＡ-Ｄ]メロ|サビ|ラスサビ|落ちサビ|大サビ|[A-Dc]サビ|間奏|アウトロ|outro|ブリッジ|bridge|verse|chorus|pre-?chorus|interlude|hook|solo|ソロ|エンディング|ending|1番|2番|3番|1コーラス|2コーラス)';
 var SECTION_BARE = new RegExp('^' + SECTION_WORDS + '[0-9０-９]*\\s*[:：]?$', 'i');
 
 function sectionLabel(line) {
@@ -565,128 +543,60 @@ function easyAlternatives(name) {
   return res.slice(0, 4);
 }
 
-function ctExtract(d, w) {
-  var RE = /^[A-G][#b♯♭]?(?:maj|min|dim|aug|sus|add|omit|M|m|\+|-|°|ø|\d+|[#b♯♭]\d+|\([^)]*\))*(?:\/[A-G][#b♯♭]?)?$/;
-  function nospace(s) { return (s || '').replace(/\s+/g, ''); }
-  function isC(s) { s = nospace(s); return s.length > 0 && s.length <= 14 && RE.test(s); }
-  function txt(e) { return (e.textContent || '').trim(); }
-  var url = w.location.href;
-  var og = d.querySelector('meta[property="og:title"]');
-  var h1 = d.querySelector('h1');
-  var title = (h1 && txt(h1)) || (og && og.content) || d.title || '';
-  title = title.replace(/\s*[|｜]\s*[^|｜]*$/, '').trim();
-  var artist = '';
-  var ae = d.querySelector('[itemprop="byArtist"],[class*="artist" i]');
-  if (ae && txt(ae).length <= 60) artist = txt(ae);
-  var keyM = /(?:Key|KEY|キー)\s*[:：=]?\s*([A-G][#b♯♭]?m?)(?![A-Za-z])/.exec((d.body.innerText || '').slice(0, 5000));
-  function head() {
-    var h = '{title: ' + title.replace(/\n/g, ' ') + '}\n';
-    if (artist) h += '{artist: ' + artist.replace(/\n/g, ' ') + '}\n';
-    if (keyM) h += '{key: ' + keyM[1] + '}\n';
-    return h + '{source: ' + url + '}\n\n';
+// ---- Whole-page text (copied with "select all" from a chord site) -> chord text
+var FOOT_RE = /^(更新履歴|AI解析モデル|利用規約|プライバシーポリシー|お問い合わせ|関連動画|関連する曲|おすすめ|コメント|©|Copyright)/;
+var PAGE_MARK = /ChordTube|更新履歴|プライバシーポリシー|コード進行で探す|マイページ|AI解析|プレーヤーを読み込み中/;
+function stripBar(line) {
+  var m = /^(\d{1,3})\s*(.+)$/.exec(line);
+  if (m && isChordLine(m[2])) return m[2];
+  return line;
+}
+function fromPageText(text) {
+  var raw = String(text).replace(/\r\n?/g, '\n').replace(/\u3000/g, ' ').replace(/\u00a0/g, ' ');
+  if (!PAGE_MARK.test(raw)) return null;
+  var lines = raw.split('\n').map(function (l) { return l.replace(/\s+$/, ''); });
+  var start = -1, i;
+  for (i = 0; i < lines.length; i++) {
+    var l = lines[i].trim();
+    if (!l) continue;
+    if (sectionLabel(l) || isChordLine(stripBar(l))) { start = i; break; }
   }
-  var sel = (w.getSelection ? String(w.getSelection()) : '').trim();
-  if (sel) return head() + sel;
-  var all = d.body.querySelectorAll('*'), leaves = [], i, j;
-  for (i = 0; i < all.length; i++) {
-    var e = all[i];
-    if (e.children.length === 0 && !/^(SCRIPT|STYLE|NOSCRIPT|OPTION|BUTTON)$/.test(e.tagName) && isC(e.textContent)) {
-      var p = e.parentElement;
-      if (p && nospace(p.textContent).length > nospace(e.textContent).length) leaves.push(e);
+  if (start < 0) return null;
+  var meta = {};
+  var head = lines.slice(0, start);
+  for (i = 0; i < head.length; i++) {
+    var h = head[i].trim();
+    if (!meta.title) {
+      var tm = /^(.{1,80}?)\s+[-－–—]\s+(.{1,60})$/.exec(h);
+      if (tm && !/ChordTube/i.test(h)) { meta.title = tm[1].trim(); meta.artist = tm[2].trim(); }
+    }
+    if (!meta.key) {
+      var km = /^キー\s*[:：]?\s*(.*)$/.exec(h), val = km ? km[1] : '';
+      if (km && !val) { for (var j = i + 1; j < head.length; j++) { if (head[j].trim()) { val = head[j].trim(); break; } } }
+      var kk = /^([A-G][#b♯♭]?)\s*(major|minor|maj|min|メジャー|マイナー)?/i.exec(val || '');
+      if (kk) meta.key = normAcc(kk[1]) + (/^(minor|min|マイナー)/i.test(kk[2] || '') ? 'm' : '');
     }
   }
-  if (leaves.length < 3) {
-    var pres = d.querySelectorAll('pre'), best = null;
-    for (i = 0; i < pres.length; i++) { if (!best || pres[i].textContent.length > best.textContent.length) best = pres[i]; }
-    if (best && best.textContent.length > 40) return head() + best.textContent.replace(/^\n+/, '').replace(/\s+$/, '');
-    return head() + (d.body.innerText || '').trim();
-  }
-  var need = Math.ceil(leaves.length * 0.6), root = leaves[Math.floor(leaves.length / 2)].parentElement;
-  while (root && root !== d.body) {
-    var c = 0;
-    for (j = 0; j < leaves.length; j++) { if (root.contains(leaves[j])) c++; }
-    if (c >= need) break;
-    root = root.parentElement;
+  var body = [], blank = 0;
+  for (i = start; i < lines.length; i++) {
+    var t = lines[i].trim();
+    if (FOOT_RE.test(t)) break;
+    if (!t) { blank++; if (blank < 2) body.push(''); continue; }
+    blank = 0;
+    if (/^\d{1,3}$/.test(t)) continue;
+    body.push(stripBar(t));
   }
   var out = [];
-  function cs(e) { try { return w.getComputedStyle(e); } catch (x) { return null; } }
-  function isLeafChord(n) { return n.children.length === 0 && isC(n.textContent) && n.parentElement && nospace(n.parentElement.textContent).length > nospace(n.textContent).length; }
-  function isSegment(n) {
-    for (var k = 0; k < n.children.length; k++) { var ch = n.children[k]; if (ch.tagName === 'RUBY' || isLeafChord(ch)) return true; }
-    return false;
-  }
-  function walk(n, seg) {
-    if (n.nodeType === 3) {
-      var pe = n.parentElement, st = pe ? cs(pe) : null;
-      var keep = st && /^pre/.test(st.whiteSpace || '');
-      out.push(keep ? n.nodeValue : n.nodeValue.replace(/[ \t\r\n]+/g, ' '));
-      return;
-    }
-    if (n.nodeType !== 1) return;
-    var t = n.tagName;
-    if (/^(SCRIPT|STYLE|NOSCRIPT|RP|SVG|BUTTON|SELECT|OPTION|IFRAME)$/.test(t)) return;
-    var s = cs(n);
-    if (s && (s.display === 'none' || s.visibility === 'hidden')) return;
-    if (t === 'BR') { out.push('\n'); return; }
-    if (t === 'RUBY') {
-      var rt = n.querySelector('rt'), cho = rt ? nospace(rt.textContent) : '';
-      if (isC(cho)) {
-        out.push('[' + cho + ']');
-        for (var k = 0; k < n.childNodes.length; k++) {
-          var ch = n.childNodes[k];
-          if (ch.nodeType === 3) out.push(ch.nodeValue.replace(/[ \t\r\n]+/g, ' '));
-          else if (ch.nodeType === 1 && ch.tagName !== 'RT' && ch.tagName !== 'RP') walk(ch, true);
-        }
-        return;
-      }
-    }
-    if (n !== root && isLeafChord(n)) { out.push('[' + nospace(n.textContent) + ']'); return; }
-    var disp = s ? s.display : 'inline';
-    var pst = n.parentElement && n !== root ? cs(n.parentElement) : null;
-    var flexItem = pst && /flex/.test(pst.display) && !/column/.test(pst.flexDirection || '');
-    var segHere = seg || isSegment(n) || /^inline-/.test(disp);
-    var brk = !seg && !flexItem && /^(block|list-item|flex|grid|table|table-row|flow-root)$/.test(disp);
-    if (brk) out.push('\n');
-    for (var q = 0; q < n.childNodes.length; q++) walk(n.childNodes[q], segHere);
-    if (brk) out.push('\n');
-  }
-  walk(root, false);
-  var body = out.join('').replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-  if (body.indexOf('[') < 0) body = (root.innerText || root.textContent || '').trim();
-  return head() + body;
-}
-
-// appUrl: string URL, or (appIsExpr=true) a JS expression that evaluates to the URL
-function bookmarkletBody(appUrl, appIsExpr) {
-  var fn = ctExtract.toString().replace(/\s*\n\s*/g, ' ');
-  var msg = appUrl ? 'コード譜をコピーしました。アプリを開きます' : 'コード譜をコピーしました。ビューアに貼り付けてください';
-  var appLit = appUrl ? (appIsExpr ? appUrl : JSON.stringify(appUrl)) : '';
-  var go = appUrl
-    ? 'function go(){var b=btoa(unescape(encodeURIComponent(t))).split("+").join("-").split("/").join("_").split("=").join("");window.open(' + appLit + '+"#import="+b,"_blank")}'
-    : 'function go(){}';
-  return '(function(){var t=(' + fn + ')(document,window);' + go +
-    'function done(m){var e=document.createElement("div");e.textContent=m;' +
-    'e.setAttribute("style","position:fixed;z-index:2147483647;left:50%;top:16px;transform:translateX(-50%);background:#14202e;color:#fff;padding:12px 18px;border-radius:10px;font:600 14px/1.4 sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:90vw");' +
-    'document.body.appendChild(e);setTimeout(function(){e.remove()},3500)}' +
-    'function fin(ok){done(ok?' + JSON.stringify(msg) + ':"コピーに失敗しました");go()}' +
-    'function fb(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(x){}a.remove();fin(ok)}' +
-    'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){fin(true)},fb)}else{fb()}})()';
-}
-
-// Long, self-contained bookmarklet (percent-encoded)
-function bookmarkletCode(appUrl) {
-  return 'javascript:' + encodeURIComponent(bookmarkletBody(appUrl));
-}
-
-// Short loader bookmarklet: injects bm.js hosted next to the app
-function bookmarkletLoader(scriptUrl) {
-  return 'javascript:(function(){var s=document.createElement("script");s.src=' + JSON.stringify(scriptUrl) + ';document.body.appendChild(s)})()';
+  if (meta.title) out.push('{title: ' + meta.title + '}');
+  if (meta.artist) out.push('{artist: ' + meta.artist + '}');
+  if (meta.key) out.push('{key: ' + meta.key + '}');
+  return out.join('\n') + (out.length ? '\n\n' : '') + body.join('\n').trim();
 }
 
 var api = {
   parseChord: parseChord, chordVoicings: chordVoicings, easyAlternatives: easyAlternatives, isBarre: isBarre, transposeChord: transposeChord, toChordPro: toChordPro, splitMeta: splitMeta,
   parseSong: parseSong, uniqueChords: uniqueChords, chordShape: chordShape, isChordLine: isChordLine,
-  hasInlineChords: hasInlineChords, ctExtract: ctExtract, bookmarkletCode: bookmarkletCode, bookmarkletBody: bookmarkletBody, bookmarkletLoader: bookmarkletLoader, pcOf: pcOf,
+  hasInlineChords: hasInlineChords, fromPageText: fromPageText, pcOf: pcOf,
   SHARP: SHARP, FLAT: FLAT
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Core = api;
@@ -753,8 +663,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
   }
 
   var autoTitle = '', autoArtist = '';
+  function pasted() { var v = $('pasteBox').value; return C.fromPageText(v) || v; }
   function analyze() {
-    var t = $('pasteBox').value;
+    var t = pasted();
     var info = $('pasteInfo'), btn = $('addBtn');
     if (!t.trim()) { info.textContent = ''; info.className = 'info'; btn.disabled = true; return; }
     if (/^\s*\{\s*"app"\s*:\s*"chord-viewer"/.test(t)) { info.textContent = 'バックアップを検出しました。追加ボタンで復元します。'; info.className = 'info'; btn.disabled = false; return; }
@@ -773,7 +684,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
   }
 
   function addFromBox() {
-    var t = $('pasteBox').value;
+    var t = pasted();
     if (/^\s*\{\s*"app"\s*:\s*"chord-viewer"/.test(t)) {
       try {
         var d = JSON.parse(t), n = 0;
@@ -927,14 +838,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
   /* ---------- events ---------- */
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   $('pasteBox').addEventListener('input', analyze);
-  function goSearch() {
-    var q = $('qSong').value.trim();
-    if (!q) { $('shareInfo').textContent = '曲名を入力してください。'; return; }
-    $('shareInfo').textContent = '';
-    window.open('https://www.google.com/search?q=' + encodeURIComponent('site:chordtube.net ' + q), '_blank', 'noopener');
-  }
-  $('qGo').addEventListener('click', goSearch);
-  $('qSong').addEventListener('keydown', function (e) { if (e.key === 'Enter') goSearch(); });
   $('addBtn').addEventListener('click', addFromBox);
   $('pasteClip').addEventListener('click', function () {
     var info = $('pasteInfo');
@@ -1025,15 +928,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
     document.documentElement.style.setProperty('--bar-h', open ? '210px' : '90px');
   });
 
-  var appBase = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, ''); var code = C.bookmarkletLoader(appBase + 'bm.js'); var longCode = C.bookmarkletCode(appBase);
-  $('bmCode').value = code;
-  $('bmLong').value = longCode;
-  $('bmLink').setAttribute('href', code);
-  $('bmLink').addEventListener('click', function (e) { e.preventDefault(); });
-  $('bmCopy').addEventListener('click', function () {
-    var b = $('bmCopy'), done = function () { b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = 'ブックマーク用コードをコピー'; }, 2000); };
-    try { navigator.clipboard.writeText(code).then(done, function () { $('bmCode').select(); }); } catch (e) { $('bmCode').select(); }
-  });
   $('backupBtn').addEventListener('click', function () {
     var data = JSON.stringify({ app: 'chord-viewer', songs: lib.filter(function (s) { return !s.sample; }) });
     var i = $('backupInfo');
@@ -1043,44 +937,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
   lib = load();
   if (!lib) { lib = [SAMPLE]; save(); }
   renderLib();
-
-  function importFromHash() {
-    var m = /^#import=(.+)$/.exec(location.hash);
-    if (!m) return;
-    try {
-      var b = m[1].split('-').join('+').split('_').join('/');
-      while (b.length % 4) b += '=';
-      var txt = decodeURIComponent(escape(atob(b)));
-      history.replaceState(null, '', location.pathname + location.search);
-      if (cur) { pushed = false; closeSong(); }
-      $('pasteBox').value = txt; analyze();
-      $('pasteInfo').textContent = 'ブックマークから取り込みました。' + $('pasteInfo').textContent;
-      $('pasteBox').scrollIntoView({ block: 'center' });
-    } catch (e) {}
-  }
-  function importFromShare() {
-    var q;
-    try { q = new URLSearchParams(location.search); } catch (e) { return; }
-    if (!q.has('text') && !q.has('title') && !q.has('url')) return;
-    var text = (q.get('text') || '').trim(), title = (q.get('title') || '').trim(), url = (q.get('url') || '').trim();
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    if (cur) { pushed = false; closeSong(); }
-    var info = $('shareInfo');
-    if (!text || /^https?:\/\/\S+$/.test(text)) {
-      info.textContent = 'ページのURLだけが共有されました。ChordTubeでコード譜の部分を長押しして選択し、「共有」から送ってください。';
-      info.className = 'info warn';
-      $('shareInfo').scrollIntoView({ block: 'center' });
-      return;
-    }
-    $('pasteBox').value = text;
-    if (title && !$('fTitle').value) { $('fTitle').value = autoTitle = title.split(/\s[|｜\-–]\s/)[0]; }
-    analyze();
-    $('pasteInfo').textContent = '共有から取り込みました。' + $('pasteInfo').textContent;
-    $('pasteBox').scrollIntoView({ block: 'center' });
-  }
-  importFromHash();
-  importFromShare();
-  window.addEventListener('hashchange', importFromHash);
 
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
